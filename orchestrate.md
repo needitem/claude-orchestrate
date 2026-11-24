@@ -6,8 +6,8 @@ Execute a complex task using a two-tier agent architecture: an orchestrator agen
 
 The user's prompt after `/orchestrate` is the **task description**. It may include:
 - `--effort <level>` — effort for workers: low|medium|high|xhigh|max (default: high)
-- `--orchestrator <model>` — orchestrator model (default: fable)
-- `--workers <model>` — worker model (default: opus)
+- `--orchestrator <model>` — orchestrator model (default: fable, 무조건 Fable 5.5 사용)
+- `--workers <model>` — worker model (default: opus, 무조건 Opus 5.5 사용)
 - `--no-worktree` — skip worktree isolation (for non-code tasks)
 - `--max-workers <n>` — cap parallel workers (default: 6)
 
@@ -16,7 +16,7 @@ The user's prompt after `/orchestrate` is the **task description**. It may inclu
 ### Phase 1: Orchestrator Launch
 
 Spawn a **single orchestrator agent** using the Agent tool:
-- `model`: the orchestrator model (default: fable — fast, cheap, good at planning)
+- `model`: "fable" (Fable 5.5 고정 — 별도 --orchestrator 지정 없는 한 항상 fable)
 - `subagent_type`: "fork" (inherits conversation context)
 
 The orchestrator's prompt must instruct it to:
@@ -33,7 +33,7 @@ The orchestrator's prompt must instruct it to:
 ### Phase 2: Worker Execution
 
 The orchestrator spawns worker agents using the Agent tool:
-- `model`: the worker model (default: opus — thorough, high-quality execution)
+- `model`: "opus" (Opus 5.5 고정 — 별도 --workers 지정 없는 한 항상 opus)
 - `isolation`: "worktree" for code changes (unless --no-worktree)
 - Each worker gets a descriptive `name` and `description`
 - Independent workers launch **in a single message** (parallel execution)
