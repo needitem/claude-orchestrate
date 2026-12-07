@@ -17,7 +17,8 @@ The user's prompt after `/orchestrate` is the **task description**. It may inclu
 
 Spawn a **single orchestrator agent** using the Agent tool:
 - `model`: "fable" (Fable 5.5 고정 — 별도 --orchestrator 지정 없는 한 항상 fable)
-- `subagent_type`: "fork" (inherits conversation context)
+- `subagent_type`: 지정하지 않음 (fresh agent). **fork를 쓰면 부모 모델이 상속되어 model 파라미터가 무시되므로 절대 fork 사용 금지.**
+- 대화 컨텍스트를 상속받지 못하므로, 오케스트레이터 프롬프트에 작업에 필요한 모든 정보(파일 경로, 현재 상태, 배경 지식 등)를 직접 포함해야 함.
 
 The orchestrator's prompt must instruct it to:
 
